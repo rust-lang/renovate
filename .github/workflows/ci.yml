@@ -73,6 +73,7 @@ jobs:
     needs:
       - validate
       - zizmor
+      - check-links
     # !cancelled() executes the job regardless of whether the previous jobs passed, failed or get skipped.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-26.04
