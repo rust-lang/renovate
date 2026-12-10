@@ -42,7 +42,8 @@ graph TD
 Extends [`config:recommended`](https://docs.renovatebot.com/presets-config/#configrecommended)
 and enables [vulnerability alert](https://docs.renovatebot.com/configuration-options/#vulnerabilityalerts) PRs.
 
-This preset keeps Renovate's default behavior: raising one PR per dependency update.
+This preset keeps Renovate's default behavior: raising one PR per dependency update,
+except for some related packages (e.g. from the same monorepo), which are grouped into a single PR.
 If you think this is too noisy, have a look at the other presets and the [personalization](#personalization) section below.
 
 > [!NOTE]
@@ -53,7 +54,7 @@ If you think this is too noisy, have a look at the other presets and the [person
 ### `actions`
 
 Enables GitHub Actions updates, pinning action digests to SemVer-compatible refs.
-All GitHub Actions updates are grouped into a single PR and scheduled weekly.
+GitHub Actions updates are grouped into a single PR (major updates into a separate one) and scheduled weekly.
 
 > [!NOTE]
 > Reusable workflows from `rust-lang/josh-sync` referenced as `@main` aren't pinned to a digest,
