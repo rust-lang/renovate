@@ -56,8 +56,9 @@ Enables GitHub Actions updates, pinning action digests to SemVer-compatible refs
 All GitHub Actions updates are grouped into a single PR and scheduled weekly.
 
 > [!NOTE]
-> Workflows (ending in `.yml`) from `rust-lang/josh-sync` which are already set
-> to track the `main` branch are ignored.
+> Reusable workflows from `rust-lang/josh-sync` referenced as `@main` aren't pinned to a digest,
+> because they're meant to track the `main` branch.
+> Renovate still updates existing pins like `@<sha> # main`.
 
 ### `lockfile`
 
